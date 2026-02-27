@@ -250,12 +250,12 @@ node read-all-pages.js
 - Check your AI assistant's settings to make sure it's configured to use MCP
 - For Cursor, make sure it's the latest version that supports MCP
 
-## Security Notes
+## Security Best Practices
 
-- Authentication tokens are stored locally in `.access-token.txt`
-- Tokens grant access to your OneNote data, so keep them secure
-- Tokens expire after some time, requiring re-authentication
-- No Azure setup or API keys are required
+- **Local Token Storage**: Authentication tokens are stored locally in `.access-token.txt`. This file is listed in `.gitignore` to prevent it from being committed to version control. However, since it's stored in plaintext, ensure your local machine is secure.
+- **Principle of Least Privilege**: The default scopes used are `Notes.Read.All`, `Notes.ReadWrite.All`, and `User.Read`. If you only need to read notes, you can modify the `scopes` array in `onenote-mcp.mjs` to remove `Notes.ReadWrite.All`.
+- **Token Expiration**: Tokens expire periodically. Use the `authenticate` tool to refresh your access.
+- **Input Validation**: All MCP tools now include JSON schema validation to prevent malformed inputs from being processed.
 
 ## Credits
 
